@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Add Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <input type="checkbox" id="check">
+        
+        <!-- Login Form -->
+        <div class="login form">
+            <header>Login</header>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                <input type="button" class="button" value="Login" onclick="login()">
+            </form>
+            <div class="signup">
+                <span class="signup">Don't have an account?
+                    <label for="check">Signup</label>
+                </span>
+            </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="registration form">
+            <header>Signup</header>
+            <form id="registerForm">
+                <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                <input type="password" id="registerPassword" placeholder="Create a password" required>
+                <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                <input type="button" class="button" value="Signup" onclick="register()">
+            </form>
+            <div class="signup">
+                <span class="signup">Already have an account?
+                    <label for="check">Login</label>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Todo Management Section (hidden initially) -->
+    <div id="todoSection" style="display: none;">
+        <div class="todo-header">
+            <h1>Todo App</h1>
+            <button onclick="logout()" class="logout-btn">Logout</button>
+        </div>
+        
+        <div class="todo-form">
+            <input type="text" id="todoInput" placeholder="Enter a new todo...">
+            <button onclick="addTodo()">Add Todo</button>
+        </div>
+        
+        <div class="todo-filters">
+            <button onclick="filterTodos('all')" class="filter-btn active">All</button>
+            <button onclick="filterTodos('pending')" class="filter-btn">Pending</button>
+            <button onclick="filterTodos('completed')" class="filter-btn">Completed</button>
+        </div>
+        
+        <div id="todoList" class="todo-list"></div>
+    </div>
+
+    <!-- Edit Todo Modal -->
+    <div id="editModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Edit Todo</h3>
+            <input type="text" id="editTodoInput" placeholder="Enter todo title...">
+            <div class="modal-actions">
+                <button onclick="saveEdit()" class="save-btn">Save</button>
+                <button onclick="cancelEdit()" class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Message -->
+    <div id="error-message" class="error-message hidden"></div>
+
+    <!-- Todo Item Template -->
+    <template id="todo-template">
+        <div class="todo-item">
+            <div class="todo-content">
+                <div class="todo-text">
+                    <h3 class="todo-title"></h3>
+                    <p class="todo-description"></p>
+                </div>
+            </div>
+            <div class="todo-actions">
+                <button class="btn btn-icon edit-btn" title="Edit">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-icon delete-btn" title="Delete">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
